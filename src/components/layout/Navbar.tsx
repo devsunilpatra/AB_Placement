@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -10,6 +9,7 @@ import { useState } from "react";
 
 const navItems = [
   { name: "Home", href: "/" },
+  { name: "Jobs", href: "/jobs" },
   { name: "About", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Contact", href: "/contact" },
@@ -45,14 +45,14 @@ export function Navbar() {
               {item.name}
             </Link>
           ))}
-          <Button asChild className="bg-primary hover:bg-primary/90 text-white font-semibold">
+          <Button asChild className="bg-primary hover:bg-primary/90 text-white font-semibold shadow-md">
             <Link href="/contact">Register Now</Link>
           </Button>
         </div>
 
         {/* Mobile Nav Toggle */}
         <button
-          className="md:hidden p-2 text-muted-foreground"
+          className="md:hidden p-2 text-muted-foreground hover:bg-muted rounded-md transition-colors"
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -62,21 +62,23 @@ export function Navbar() {
       {/* Mobile Nav Menu */}
       {isOpen && (
         <div className="md:hidden bg-background border-b animate-in slide-in-from-top duration-300">
-          <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
+          <div className="container mx-auto px-4 py-6 flex flex-col gap-4">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
                 className={cn(
-                  "text-lg font-medium p-2 rounded-md",
-                  pathname === item.href ? "bg-muted text-primary" : "text-muted-foreground"
+                  "text-lg font-medium p-3 rounded-xl transition-all",
+                  pathname === item.href 
+                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20" 
+                    : "text-muted-foreground hover:bg-muted"
                 )}
               >
                 {item.name}
               </Link>
             ))}
-            <Button asChild onClick={() => setIsOpen(false)} className="w-full">
+            <Button asChild onClick={() => setIsOpen(false)} className="w-full h-12 text-lg font-bold mt-2 shadow-lg">
               <Link href="/contact">Register Now</Link>
             </Button>
           </div>
