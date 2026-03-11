@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -45,8 +44,7 @@ import {
   ShieldCheck,
   Send,
   Briefcase,
-  Quote,
-  Calendar
+  Quote
 } from "lucide-react";
 import { PlaceHolderImages } from "@/app/lib/placeholder-images";
 import { useToast } from "@/hooks/use-toast";
@@ -143,22 +141,6 @@ export default function Home() {
       avatarId: "avatar-3",
       quote: "I highly recommend their Resume Mastering course. It made my profile stand out, and I started getting calls from top corporates almost immediately.",
       rating: 5
-    },
-    {
-      id: "testimonial-4",
-      name: "Deepak Sahu",
-      role: "Java Developer",
-      avatarId: "avatar-1",
-      quote: "The team at Pathfinder helped me identify exactly what I was lacking in my profile. The guidance was spot-on and very professional.",
-      rating: 5
-    },
-    {
-      id: "testimonial-5",
-      name: "Smruti Dash",
-      role: "HR Professional",
-      avatarId: "avatar-2",
-      quote: "As an HR myself, I was impressed by their recruitment process. They actually care about matching the right talent with the right culture.",
-      rating: 5
     }
   ];
 
@@ -189,7 +171,6 @@ export default function Home() {
   const handleApplySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate submission
     await new Promise(resolve => setTimeout(resolve, 1500));
     setIsSubmitting(false);
     toast({
@@ -199,8 +180,54 @@ export default function Home() {
     (e.target as HTMLFormElement).reset();
   };
 
+  // Structured Data for SEO
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "RecruitmentAgency",
+    "name": "Pathfinder Jobs Bhubaneswar",
+    "image": heroImg.imageUrl,
+    "@id": "https://pathfinderjobs.in",
+    "url": "https://pathfinderjobs.in",
+    "telephone": "+919876543210",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Infocity Area, Patia",
+      "addressLocality": "Bhubaneswar",
+      "postalCode": "751024",
+      "addressRegion": "Odisha",
+      "addressCountry": "IN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 20.3533,
+      "longitude": 85.8266
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "10:00",
+      "closes": "18:00"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/pathfinderjobs",
+      "https://www.youtube.com/@pathfinderjobs",
+      "https://www.instagram.com/pathfinderjobs"
+    ]
+  };
+
   return (
     <div className="flex flex-col gap-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center bg-background">
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
@@ -222,14 +249,6 @@ export default function Home() {
               <Button size="lg" variant="outline" asChild className="text-lg px-8 h-14 border-2">
                 <Link href="/contact">Post Your Resume</Link>
               </Button>
-            </div>
-            <div className="flex items-center gap-6 pt-4 grayscale opacity-70">
-              <p className="text-sm font-semibold text-nowrap">PARTNERS WITH:</p>
-              <div className="flex gap-4 overflow-hidden">
-                <span className="text-xl font-headline font-bold">TCS</span>
-                <span className="text-xl font-headline font-bold">WIPRO</span>
-                <span className="text-xl font-headline font-bold">HDFC</span>
-              </div>
             </div>
           </div>
           <div className="relative h-[500px] lg:h-[600px] rounded-2xl overflow-hidden shadow-2xl border-8 border-white">
@@ -313,7 +332,6 @@ export default function Home() {
           </Button>
         </div>
 
-        {/* Job Guarantee Banner */}
         <div className="mb-12 bg-secondary/10 border-l-4 border-secondary p-6 rounded-r-2xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="flex items-center gap-4">
             <div className="h-12 w-12 bg-secondary/20 rounded-full flex items-center justify-center text-secondary">
@@ -718,4 +736,3 @@ export default function Home() {
     </div>
   );
 }
-
