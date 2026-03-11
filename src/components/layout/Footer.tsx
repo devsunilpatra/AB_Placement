@@ -1,6 +1,5 @@
-
 import Link from "next/link";
-import { Compass, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
+import { Compass, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -19,7 +18,7 @@ export function Footer() {
           <div className="flex gap-4">
             <Link href="#" className="hover:text-secondary transition-colors"><Linkedin /></Link>
             <Link href="#" className="hover:text-secondary transition-colors"><Facebook /></Link>
-            <Link href="#" className="hover:text-secondary transition-colors"><Twitter /></Link>
+            <Link href="#" className="hover:text-secondary transition-colors"><Youtube /></Link>
             <Link href="#" className="hover:text-secondary transition-colors"><Instagram /></Link>
           </div>
         </div>

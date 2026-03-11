@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -16,9 +15,10 @@ import {
   Send,
   Linkedin,
   Facebook,
-  Twitter
+  Youtube
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import Image from "next/image";
 
 export default function ContactPage() {
   const { toast } = useToast();
@@ -89,7 +89,7 @@ export default function ContactPage() {
             <div className="bg-white/10 p-6 flex justify-center gap-6">
               <a href="#" className="hover:text-secondary transition-colors"><Linkedin className="h-6 w-6" /></a>
               <a href="#" className="hover:text-secondary transition-colors"><Facebook className="h-6 w-6" /></a>
-              <a href="#" className="hover:text-secondary transition-colors"><Twitter className="h-6 w-6" /></a>
+              <a href="#" className="hover:text-secondary transition-colors"><Youtube className="h-6 w-6" /></a>
             </div>
           </Card>
 
