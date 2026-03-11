@@ -10,6 +10,13 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { 
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { 
   CheckCircle2, 
   TrendingUp, 
   Users, 
@@ -311,7 +318,21 @@ export default function Home() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="apply-role">Preferred Job Role</Label>
-                <Input id="apply-role" placeholder="e.g. Software Engineer" required className="h-12" />
+                <Select required>
+                  <SelectTrigger id="apply-role" className="h-12 bg-background">
+                    <SelectValue placeholder="Select a role" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="it-software">IT & Software Engineering</SelectItem>
+                    <SelectItem value="banking-finance">Banking & Finance</SelectItem>
+                    <SelectItem value="hr-admin">HR & Administration</SelectItem>
+                    <SelectItem value="marketing-sales">Marketing & Sales</SelectItem>
+                    <SelectItem value="operations-mgmt">Operations & Management</SelectItem>
+                    <SelectItem value="healthcare">Healthcare & Medical</SelectItem>
+                    <SelectItem value="customer-support">Customer Support / BPO</SelectItem>
+                    <SelectItem value="other">Other / General</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
               <div className="md:col-span-2 pt-4">
                 <Button 
