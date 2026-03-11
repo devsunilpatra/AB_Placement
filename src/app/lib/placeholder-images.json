@@ -1,0 +1,41 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Professional modern office building in Bhubaneswar",
+      "imageUrl": "https://picsum.photos/seed/pathfinder-hero/1200/800",
+      "imageHint": "modern office"
+    },
+    {
+      "id": "about-us",
+      "description": "Team collaborating in a bright office space",
+      "imageUrl": "https://picsum.photos/seed/pathfinder-about/800/600",
+      "imageHint": "business meeting"
+    },
+    {
+      "id": "service-it",
+      "description": "Software developer working at desk",
+      "imageUrl": "https://picsum.photos/seed/service-it/600/400",
+      "imageHint": "coding laptop"
+    },
+    {
+      "id": "service-finance",
+      "description": "Financial documents and a calculator on a desk",
+      "imageUrl": "https://picsum.photos/seed/service-finance/600/400",
+      "imageHint": "finance accounting"
+    },
+    {
+      "id": "service-counseling",
+      "description": "Professional career advisor speaking with client",
+      "imageUrl": "https://picsum.photos/seed/service-counseling/600/400",
+      "imageHint": "consulting conversation"
+    },
+    {
+      "id": "office-bhubaneswar",
+      "description": "A view of a modern skyline representing Bhubaneswar growth",
+      "imageUrl": "https://picsum.photos/seed/bhubaneswar-city/1200/400",
+      "imageHint": "city skyline"
+    }
+  ]
+}
