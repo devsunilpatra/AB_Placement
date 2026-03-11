@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,11 @@ export default function Home() {
     imageUrl: "https://picsum.photos/seed/pathfinder-hero/1200/800",
     imageHint: "modern office"
   };
+
+  const partners = [
+    "TCS", "Wipro", "Infosys", "Tech Mahindra", "HDFC Bank", "Axis Bank", 
+    "Apollo Hospitals", "Reliance", "Tata Steel", "Mindtree"
+  ];
 
   return (
     <div className="flex flex-col gap-20">
@@ -39,10 +45,12 @@ export default function Home() {
               </Button>
             </div>
             <div className="flex items-center gap-6 pt-4 grayscale opacity-70">
-              <p className="text-sm font-semibold">PARTNERS WITH:</p>
-              <span className="text-xl font-headline font-bold">TCS</span>
-              <span className="text-xl font-headline font-bold">WIPRO</span>
-              <span className="text-xl font-headline font-bold">HDFC</span>
+              <p className="text-sm font-semibold text-nowrap">PARTNERS WITH:</p>
+              <div className="flex gap-4 overflow-hidden">
+                <span className="text-xl font-headline font-bold">TCS</span>
+                <span className="text-xl font-headline font-bold">WIPRO</span>
+                <span className="text-xl font-headline font-bold">HDFC</span>
+              </div>
             </div>
           </div>
           <div className="relative h-[500px] lg:h-[600px] rounded-2xl overflow-hidden shadow-2xl border-8 border-white">
@@ -74,6 +82,20 @@ export default function Home() {
         </div>
         {/* Abstract Background Shapes */}
         <div className="absolute top-0 right-0 w-1/3 h-full bg-primary/5 -skew-x-12 transform origin-top-right -z-0" />
+      </section>
+
+      {/* Partner Marquee Section */}
+      <section className="py-12 border-y bg-white/50 backdrop-blur-sm overflow-hidden whitespace-nowrap">
+        <div className="container mx-auto px-4 mb-6">
+          <p className="text-center text-sm font-bold uppercase tracking-widest text-muted-foreground">Trusted by Leading Organizations</p>
+        </div>
+        <div className="flex animate-marquee">
+          {[...partners, ...partners].map((partner, i) => (
+            <div key={i} className="flex items-center justify-center px-12 text-3xl font-headline font-bold text-muted-foreground/40 hover:text-primary/60 transition-colors cursor-default">
+              {partner}
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Why Choose Us */}
