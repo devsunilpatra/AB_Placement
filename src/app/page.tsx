@@ -17,6 +17,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import { 
   CheckCircle2, 
   TrendingUp, 
@@ -135,6 +142,22 @@ export default function Home() {
       role: "Operations Manager",
       avatarId: "avatar-3",
       quote: "I highly recommend their Resume Mastering course. It made my profile stand out, and I started getting calls from top corporates almost immediately.",
+      rating: 5
+    },
+    {
+      id: "testimonial-4",
+      name: "Deepak Sahu",
+      role: "Java Developer",
+      avatarId: "avatar-1",
+      quote: "The team at Pathfinder helped me identify exactly what I was lacking in my profile. The guidance was spot-on and very professional.",
+      rating: 5
+    },
+    {
+      id: "testimonial-5",
+      name: "Smruti Dash",
+      role: "HR Professional",
+      avatarId: "avatar-2",
+      quote: "As an HR myself, I was impressed by their recruitment process. They actually care about matching the right talent with the right culture.",
       rating: 5
     }
   ];
@@ -421,8 +444,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="bg-primary/5 py-24">
+      {/* Testimonials Carousel Section */}
+      <section className="bg-primary/5 py-24 overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
             <Badge variant="outline" className="text-primary border-primary">Candidate Stories</Badge>
@@ -430,39 +453,55 @@ export default function Home() {
             <p className="text-lg text-muted-foreground">Real stories from professionals who found their dream careers through Pathfinder Jobs Bhubaneswar.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((t) => {
-              const avatar = PlaceHolderImages?.find(img => img.id === t.avatarId);
-              return (
-                <Card key={t.id} className="border-none shadow-xl bg-white relative pt-8">
-                  <div className="absolute -top-6 left-8">
-                    <div className="bg-secondary p-3 rounded-2xl shadow-lg">
-                      <Quote className="h-6 w-6 text-secondary-foreground" />
-                    </div>
-                  </div>
-                  <CardContent className="space-y-6 pt-4">
-                    <div className="flex gap-1">
-                      {[...Array(t.rating)].map((_, i) => (
-                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                    <p className="text-lg italic text-muted-foreground leading-relaxed">
-                      "{t.quote}"
-                    </p>
-                    <div className="flex items-center gap-4 border-t pt-6">
-                      <Avatar className="h-12 w-12 border-2 border-primary/10">
-                        <AvatarImage src={avatar?.imageUrl} alt={t.name} />
-                        <AvatarFallback>{t.name[0]}</AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <h4 className="font-bold text-foreground">{t.name}</h4>
-                        <p className="text-xs font-medium text-primary uppercase tracking-wider">{t.role}</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
+          <div className="relative max-w-5xl mx-auto">
+            <Carousel
+              opts={{
+                align: "start",
+                loop: true,
+              }}
+              className="w-full"
+            >
+              <CarouselContent className="-ml-4">
+                {testimonials.map((t) => {
+                  const avatar = PlaceHolderImages?.find(img => img.id === t.avatarId);
+                  return (
+                    <CarouselItem key={t.id} className="pl-4 md:basis-1/2 lg:basis-1/3 py-8">
+                      <Card className="h-full border-none shadow-xl bg-white relative pt-8 flex flex-col">
+                        <div className="absolute -top-6 left-8">
+                          <div className="bg-secondary p-3 rounded-2xl shadow-lg">
+                            <Quote className="h-6 w-6 text-secondary-foreground" />
+                          </div>
+                        </div>
+                        <CardContent className="space-y-6 pt-4 flex-grow flex flex-col">
+                          <div className="flex gap-1">
+                            {[...Array(t.rating)].map((_, i) => (
+                              <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                            ))}
+                          </div>
+                          <p className="text-lg italic text-muted-foreground leading-relaxed flex-grow">
+                            "{t.quote}"
+                          </p>
+                          <div className="flex items-center gap-4 border-t pt-6 mt-4">
+                            <Avatar className="h-12 w-12 border-2 border-primary/10">
+                              <AvatarImage src={avatar?.imageUrl} alt={t.name} />
+                              <AvatarFallback>{t.name[0]}</AvatarFallback>
+                            </Avatar>
+                            <div>
+                              <h4 className="font-bold text-foreground line-clamp-1">{t.name}</h4>
+                              <p className="text-xs font-medium text-primary uppercase tracking-wider line-clamp-1">{t.role}</p>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </CarouselItem>
+                  );
+                })}
+              </CarouselContent>
+              <div className="hidden md:block">
+                <CarouselPrevious className="absolute -left-12 top-1/2 -translate-y-1/2 h-12 w-12 border-2 text-primary hover:bg-primary hover:text-white" />
+                <CarouselNext className="absolute -right-12 top-1/2 -translate-y-1/2 h-12 w-12 border-2 text-primary hover:bg-primary hover:text-white" />
+              </div>
+            </Carousel>
           </div>
         </div>
       </section>
@@ -679,3 +718,4 @@ export default function Home() {
     </div>
   );
 }
+
