@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { 
   CheckCircle2, 
@@ -17,7 +17,11 @@ import {
   Youtube,
   Twitter,
   Linkedin,
-  Instagram
+  Instagram,
+  GraduationCap,
+  Clock,
+  BookOpen,
+  Mail
 } from "lucide-react";
 import { PlaceHolderImages } from "@/app/lib/placeholder-images";
 
@@ -32,6 +36,51 @@ export default function Home() {
   const partners = [
     "TCS", "Wipro", "Infosys", "Tech Mahindra", "HDFC Bank", "Axis Bank", 
     "Apollo Hospitals", "Reliance", "Tata Steel", "Mindtree"
+  ];
+
+  const courses = [
+    {
+      id: "course-resume",
+      title: "Mastering Resumes",
+      duration: "4 Weeks",
+      desc: "Learn to build ATS-friendly resumes that grab the attention of top recruiters in the IT and BFSI sectors.",
+      icon: <BookOpen className="h-5 w-5" />
+    },
+    {
+      id: "course-interview",
+      title: "Interview Excellence",
+      duration: "2 Weeks",
+      desc: "Mock interviews, body language coaching, and techniques to handle tough HR questions with confidence.",
+      icon: <Users className="h-5 w-5" />
+    },
+    {
+      id: "course-softskills",
+      title: "Soft Skills Workshop",
+      duration: "3 Weeks",
+      desc: "Enhance your communication, emotional intelligence, and professional etiquette for the corporate world.",
+      icon: <GraduationCap className="h-5 w-5" />
+    }
+  ];
+
+  const teamMembers = [
+    {
+      id: "team-leader",
+      name: "Sandeep Mohanty",
+      role: "Founder & CEO",
+      bio: "Recruitment veteran with 15+ years experience in the Eastern India job market."
+    },
+    {
+      id: "team-consultant",
+      name: "Priyanka Dash",
+      role: "Head of Tech Recruitment",
+      bio: "Specializing in scaling IT teams for startups and established tech giants in Bhubaneswar."
+    },
+    {
+      id: "team-coach",
+      name: "Amitav Sahoo",
+      role: "Senior Career Coach",
+      bio: "Dedicated to transforming candidate profiles through personalized coaching sessions."
+    }
   ];
 
   return (
@@ -94,7 +143,6 @@ export default function Home() {
             </div>
           </div>
         </div>
-        {/* Abstract Background Shapes */}
         <div className="absolute top-0 right-0 w-1/3 h-full bg-primary/5 -skew-x-12 transform origin-top-right -z-0" />
       </section>
 
@@ -131,6 +179,58 @@ export default function Home() {
               </CardContent>
             </Card>
           ))}
+        </div>
+      </section>
+
+      {/* Our Courses Section */}
+      <section className="container mx-auto px-4 py-12">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+          <div className="space-y-4 max-w-2xl">
+            <Badge variant="outline" className="text-primary border-primary">Upskill for Success</Badge>
+            <h2 className="text-4xl font-bold font-headline">Bridge Your Skill Gap</h2>
+            <p className="text-lg text-muted-foreground">Beyond placement, we empower you with the professional skills needed to thrive in today's competitive landscape.</p>
+          </div>
+          <Button variant="link" asChild className="text-primary text-lg group">
+            <Link href="/services" className="flex items-center gap-2">
+              View All Courses <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {courses.map((course) => {
+            const img = PlaceHolderImages?.find(i => i.id === course.id);
+            return (
+              <Card key={course.id} className="overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all group flex flex-col">
+                <div className="relative h-48 w-full overflow-hidden">
+                  <Image 
+                    src={img?.imageUrl || "https://picsum.photos/seed/course/600/400"} 
+                    alt={img?.description || course.title} 
+                    fill 
+                    className="object-cover transition-transform group-hover:scale-105"
+                    data-ai-hint={img?.imageHint}
+                  />
+                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur p-2 rounded-lg shadow-sm">
+                    {course.icon}
+                  </div>
+                </div>
+                <CardHeader>
+                  <div className="flex justify-between items-center mb-2">
+                    <CardTitle className="text-xl font-bold font-headline">{course.title}</CardTitle>
+                    <Badge variant="secondary" className="flex gap-1 items-center">
+                      <Clock className="h-3 w-3" /> {course.duration}
+                    </Badge>
+                  </div>
+                  <CardDescription className="text-muted-foreground leading-relaxed">
+                    {course.desc}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="mt-auto">
+                  <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-white transition-colors">Enroll Now</Button>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       </section>
 
@@ -173,41 +273,39 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Service Highlights */}
-      <section className="bg-primary/5 py-24">
+      {/* Our Team Section */}
+      <section className="bg-muted/30 py-24">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-            <div className="space-y-4 max-w-2xl">
-              <h2 className="text-4xl font-bold font-headline">Our Core Expertise</h2>
-              <p className="text-lg text-muted-foreground">We specialize in various sectors, providing end-to-end recruitment solutions tailored to specific industry needs.</p>
-            </div>
-            <Button variant="link" asChild className="text-primary text-lg group">
-              <Link href="/services" className="flex items-center gap-2">
-                View All Services <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
+          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <Badge variant="outline" className="text-primary border-primary">Our Leadership</Badge>
+            <h2 className="text-4xl font-bold font-headline">Meet the Career Navigators</h2>
+            <p className="text-lg text-muted-foreground">Our team of experts is dedicated to helping you find the right path and the right talent.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { title: "IT & Software", color: "bg-blue-500" },
-              { title: "Banking & Finance", color: "bg-emerald-500" },
-              { title: "Healthcare", color: "bg-rose-500" },
-              { title: "Manufacturing", color: "bg-amber-500" }
-            ].map((service, i) => (
-              <div key={i} className="group relative h-64 rounded-xl overflow-hidden shadow-lg cursor-pointer">
-                <Image
-                  src={`https://picsum.photos/seed/serv-${i}/600/400`}
-                  alt={service.title}
-                  fill
-                  className="object-cover transition-transform group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
-                  <h3 className="text-white text-xl font-bold font-headline">{service.title}</h3>
-                  <div className="h-1 w-0 bg-secondary transition-all group-hover:w-full mt-2" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {teamMembers.map((member) => {
+              const img = PlaceHolderImages?.find(i => i.id === member.id);
+              return (
+                <div key={member.id} className="flex flex-col items-center text-center group">
+                  <div className="relative w-64 h-80 rounded-2xl overflow-hidden mb-6 shadow-xl grayscale group-hover:grayscale-0 transition-all duration-500">
+                    <Image 
+                      src={img?.imageUrl || "https://picsum.photos/seed/team/400/500"} 
+                      alt={member.name} 
+                      fill 
+                      className="object-cover"
+                      data-ai-hint={img?.imageHint}
+                    />
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 translate-y-20 group-hover:translate-y-0 transition-transform duration-300">
+                      <Button size="icon" variant="secondary" className="rounded-full shadow-lg h-10 w-10"><Linkedin className="h-5 w-5" /></Button>
+                      <Button size="icon" variant="secondary" className="rounded-full shadow-lg h-10 w-10"><Mail className="h-5 w-5" /></Button>
+                    </div>
+                  </div>
+                  <h3 className="text-2xl font-bold font-headline">{member.name}</h3>
+                  <p className="text-primary font-bold mb-4">{member.role}</p>
+                  <p className="text-muted-foreground max-w-xs">{member.bio}</p>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -290,7 +388,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-          {/* Decorative Circle */}
           <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-secondary/20 rounded-full blur-3xl" />
         </div>
       </section>

@@ -36,6 +36,42 @@
       "description": "A view of a modern skyline representing Bhubaneswar growth",
       "imageUrl": "https://picsum.photos/seed/bhubaneswar-city/1200/400",
       "imageHint": "city skyline"
+    },
+    {
+      "id": "course-resume",
+      "description": "Laptop showing a professional resume template",
+      "imageUrl": "https://picsum.photos/seed/course-resume/600/400",
+      "imageHint": "resume design"
+    },
+    {
+      "id": "course-interview",
+      "description": "People practicing an interview session",
+      "imageUrl": "https://picsum.photos/seed/course-interview/600/400",
+      "imageHint": "job interview"
+    },
+    {
+      "id": "course-softskills",
+      "description": "Group of people in a communication workshop",
+      "imageUrl": "https://picsum.photos/seed/course-softskills/600/400",
+      "imageHint": "public speaking"
+    },
+    {
+      "id": "team-leader",
+      "description": "Professional portrait of a business leader",
+      "imageUrl": "https://picsum.photos/seed/team-1/400/500",
+      "imageHint": "business portrait"
+    },
+    {
+      "id": "team-consultant",
+      "description": "Professional portrait of a recruitment consultant",
+      "imageUrl": "https://picsum.photos/seed/team-2/400/500",
+      "imageHint": "smiling professional"
+    },
+    {
+      "id": "team-coach",
+      "description": "Professional portrait of a career coach",
+      "imageUrl": "https://picsum.photos/seed/team-3/400/500",
+      "imageHint": "friendly advisor"
     }
   ]
 }
