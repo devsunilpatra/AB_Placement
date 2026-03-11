@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, TrendingUp, Users, Building2, ArrowRight, Star, Compass } from "lucide-react";
+import { CheckCircle2, TrendingUp, Users, Building2, ArrowRight, Star, Compass, Bell, Zap } from "lucide-react";
 import { PlaceHolderImages } from "@/app/lib/placeholder-images";
 
 export default function Home() {
@@ -30,7 +30,7 @@ export default function Home() {
               <Star className="h-4 w-4 fill-secondary" />
               <span>Bhubaneswar's Trusted Job Partner</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold leading-tight">
+            <h1 className="text-5xl md:text-7xl font-bold leading-tight font-headline">
               Find Your <span className="text-primary italic underline decoration-secondary decoration-4">Dream Path</span> to Career Success
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
@@ -102,7 +102,7 @@ export default function Home() {
       <section className="container mx-auto px-4 py-12">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <Badge variant="outline" className="text-primary border-primary">Excellence in Recruitment</Badge>
-          <h2 className="text-4xl font-bold">Why Pathfinder Jobs?</h2>
+          <h2 className="text-4xl font-bold font-headline">Why Pathfinder Jobs?</h2>
           <p className="text-lg text-muted-foreground">We aren't just consultants; we are career architects. Our deep roots in Bhubaneswar allow us to understand the local market like no other.</p>
         </div>
         
@@ -142,7 +142,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div className="space-y-4 max-w-2xl">
-              <h2 className="text-4xl font-bold">Our Core Expertise</h2>
+              <h2 className="text-4xl font-bold font-headline">Our Core Expertise</h2>
               <p className="text-lg text-muted-foreground">We specialize in various sectors, providing end-to-end recruitment solutions tailored to specific industry needs.</p>
             </div>
             <Button variant="link" asChild className="text-primary text-lg group">
@@ -176,12 +176,63 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Stay Updated Section */}
+      <section className="container mx-auto px-4">
+        <Card className="border-none bg-secondary/10 overflow-hidden rounded-[2rem] relative">
+          <CardContent className="p-8 md:p-16 grid grid-cols-1 lg:grid-cols-2 items-center gap-12 relative z-10">
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/20 text-secondary-foreground text-xs font-bold uppercase tracking-wider">
+                <Zap className="h-3 w-3 fill-secondary" />
+                Never Miss an Opportunity
+              </div>
+              <h2 className="text-4xl font-bold font-headline">Stay Updated on the Go</h2>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Join our exclusive <strong>Pathfinder WhatsApp Community</strong> to receive instant job alerts, walk-in interview schedules, and career tips directly in your inbox.
+              </p>
+              <ul className="space-y-3">
+                {[
+                  "Daily Job Notifications in Bhubaneswar",
+                  "Exclusive Walk-in Interview Alerts",
+                  "Expert Tips for Resume & Interviews"
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-sm font-medium">
+                    <CheckCircle2 className="h-5 w-5 text-secondary shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Button size="lg" className="bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold h-14 px-8 gap-2 rounded-xl text-lg shadow-lg" asChild>
+                <a href="https://wa.me/your-group-link" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .004 5.412.001 12.049a11.815 11.815 0 001.59 5.918L0 24l6.135-1.61a11.815 11.815 0 005.91 1.594h.005c6.637 0 12.05-5.414 12.056-12.048a11.82 11.82 0 00-3.526-8.412"/>
+                  </svg>
+                  Join WhatsApp Community
+                </a>
+              </Button>
+            </div>
+            <div className="relative hidden lg:flex justify-center items-center h-[300px]">
+              <div className="absolute inset-0 bg-primary/5 rounded-full animate-pulse" />
+              <div className="relative z-10 p-10 bg-white rounded-3xl shadow-2xl rotate-3">
+                 <Bell className="h-24 w-24 text-primary" />
+                 <div className="absolute -top-2 -right-2 h-8 w-8 bg-secondary rounded-full flex items-center justify-center animate-bounce">
+                    <span className="text-white text-xs font-bold">1</span>
+                 </div>
+              </div>
+              <div className="absolute bottom-4 right-10 p-6 bg-white rounded-2xl shadow-xl -rotate-6 border border-primary/10">
+                 <Compass className="h-12 w-12 text-secondary" />
+              </div>
+            </div>
+          </CardContent>
+          <div className="absolute top-0 right-0 w-1/4 h-full bg-secondary/5 -skew-x-12 transform origin-top-right" />
+        </Card>
+      </section>
+
       {/* CTA Section */}
       <section className="container mx-auto px-4 mb-20">
         <div className="bg-primary rounded-3xl p-12 md:p-20 text-white relative overflow-hidden text-center md:text-left">
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 items-center gap-12">
             <div className="space-y-6">
-              <h2 className="text-4xl md:text-5xl font-bold leading-tight">Ready to Take the Next Step?</h2>
+              <h2 className="text-4xl md:text-5xl font-bold leading-tight font-headline">Ready to Take the Next Step?</h2>
               <p className="text-xl text-white/80">Connect with our consultants today and explore the vast opportunities waiting for you in Bhubaneswar and beyond.</p>
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <Button size="lg" variant="secondary" asChild className="font-bold h-14 px-8">
