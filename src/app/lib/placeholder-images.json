@@ -72,6 +72,12 @@
       "description": "Professional portrait of a career coach",
       "imageUrl": "https://picsum.photos/seed/team-3/400/500",
       "imageHint": "friendly advisor"
+    },
+    {
+      "id": "job-application",
+      "description": "A professional candidate applying for a job opportunity",
+      "imageUrl": "https://picsum.photos/seed/pathfinder-apply/800/600",
+      "imageHint": "job application"
     }
   ]
 }

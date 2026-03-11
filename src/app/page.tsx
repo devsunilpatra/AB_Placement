@@ -1,9 +1,14 @@
 
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { 
   CheckCircle2, 
   TrendingUp, 
@@ -22,16 +27,29 @@ import {
   Clock,
   BookOpen,
   Mail,
-  ShieldCheck
+  ShieldCheck,
+  Send,
+  Briefcase
 } from "lucide-react";
 import { PlaceHolderImages } from "@/app/lib/placeholder-images";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Home() {
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const heroImg = PlaceHolderImages?.find(img => img.id === "hero-bg") || {
     id: "hero-bg",
     description: "Professional modern office building in Bhubaneswar",
     imageUrl: "https://picsum.photos/seed/pathfinder-hero/1200/800",
     imageHint: "modern office"
+  };
+
+  const applyImg = PlaceHolderImages?.find(img => img.id === "job-application") || {
+    id: "job-application",
+    description: "A professional candidate applying for a job opportunity",
+    imageUrl: "https://picsum.photos/seed/pathfinder-apply/800/600",
+    imageHint: "job application"
   };
 
   const partners = [
@@ -83,6 +101,19 @@ export default function Home() {
       bio: "Dedicated to transforming candidate profiles through personalized coaching sessions."
     }
   ];
+
+  const handleApplySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    // Simulate submission
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    setIsSubmitting(false);
+    toast({
+      title: "Application Sent!",
+      description: "We've received your application. Our team will review it and get back to you.",
+    });
+    (e.target as HTMLFormElement).reset();
+  };
 
   return (
     <div className="flex flex-col gap-20">
@@ -250,6 +281,68 @@ export default function Home() {
               </Card>
             );
           })}
+        </div>
+      </section>
+
+      {/* Apply for a Job Section */}
+      <section className="container mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center bg-white rounded-[2.5rem] overflow-hidden shadow-2xl">
+          <div className="p-8 md:p-16 space-y-8">
+            <div className="space-y-4">
+              <Badge className="bg-primary/10 text-primary border-none text-sm font-bold px-4 py-1">Quick Application</Badge>
+              <h2 className="text-4xl font-bold font-headline">Apply for Your Dream Job</h2>
+              <p className="text-lg text-muted-foreground">
+                Take the first step towards your career goals. Fill out the form below and our recruitment experts will find the best match for your profile in Bhubaneswar.
+              </p>
+            </div>
+
+            <form onSubmit={handleApplySubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <Label htmlFor="apply-name">Full Name</Label>
+                <Input id="apply-name" placeholder="John Doe" required className="h-12" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="apply-email">Email Address</Label>
+                <Input id="apply-email" type="email" placeholder="john@example.com" required className="h-12" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="apply-phone">Phone Number</Label>
+                <Input id="apply-phone" placeholder="+91 00000 00000" required className="h-12" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="apply-role">Preferred Job Role</Label>
+                <Input id="apply-role" placeholder="e.g. Software Engineer" required className="h-12" />
+              </div>
+              <div className="md:col-span-2 pt-4">
+                <Button 
+                  type="submit" 
+                  size="lg" 
+                  className="w-full h-14 text-lg font-bold gap-2 shadow-lg"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Submitting..." : "Submit Application"}
+                  <Send className="h-5 w-5" />
+                </Button>
+              </div>
+            </form>
+          </div>
+          <div className="relative h-[400px] lg:h-full min-h-[500px] hidden md:block">
+            <Image
+              src={applyImg.imageUrl}
+              alt={applyImg.description}
+              fill
+              className="object-cover"
+              data-ai-hint={applyImg.imageHint}
+            />
+            <div className="absolute inset-0 bg-primary/20 backdrop-blur-[2px]" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-white space-y-4 p-8">
+              <div className="h-20 w-20 bg-white/20 backdrop-blur-xl rounded-full flex items-center justify-center mx-auto mb-6">
+                <Briefcase className="h-10 w-10 text-white" />
+              </div>
+              <h3 className="text-3xl font-bold font-headline">Your Future Starts Here</h3>
+              <p className="font-medium text-white/90">Join 500+ professionals placed in 2024</p>
+            </div>
+          </div>
         </div>
       </section>
 
