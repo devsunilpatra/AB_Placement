@@ -78,6 +78,42 @@
       "description": "A professional candidate applying for a job opportunity",
       "imageUrl": "https://picsum.photos/seed/pathfinder-apply/800/600",
       "imageHint": "job application"
+    },
+    {
+      "id": "avatar-1",
+      "description": "Successful candidate portrait",
+      "imageUrl": "https://picsum.photos/seed/avatar-1/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "avatar-2",
+      "description": "Successful candidate portrait",
+      "imageUrl": "https://picsum.photos/seed/avatar-2/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "avatar-3",
+      "description": "Successful candidate portrait",
+      "imageUrl": "https://picsum.photos/seed/avatar-3/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "blog-1",
+      "description": "IT career growth in Bhubaneswar",
+      "imageUrl": "https://picsum.photos/seed/blog-1/600/400",
+      "imageHint": "tech office"
+    },
+    {
+      "id": "blog-2",
+      "description": "Interview tips for finance roles",
+      "imageUrl": "https://picsum.photos/seed/blog-2/600/400",
+      "imageHint": "business handshake"
+    },
+    {
+      "id": "blog-3",
+      "description": "Resume writing guide",
+      "imageUrl": "https://picsum.photos/seed/blog-3/600/400",
+      "imageHint": "writing desk"
     }
   ]
 }

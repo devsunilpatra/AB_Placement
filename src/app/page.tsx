@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { 
   Select,
   SelectContent,
@@ -36,7 +37,9 @@ import {
   Mail,
   ShieldCheck,
   Send,
-  Briefcase
+  Briefcase,
+  Quote,
+  Calendar
 } from "lucide-react";
 import { PlaceHolderImages } from "@/app/lib/placeholder-images";
 import { useToast } from "@/hooks/use-toast";
@@ -106,6 +109,57 @@ export default function Home() {
       name: "Amitav Sahoo",
       role: "Senior Career Coach",
       bio: "Dedicated to transforming candidate profiles through personalized coaching sessions."
+    }
+  ];
+
+  const testimonials = [
+    {
+      id: "testimonial-1",
+      name: "Siddharth Patnaik",
+      role: "Software Engineer at TCS",
+      avatarId: "avatar-1",
+      quote: "Pathfinder Jobs was a game-changer for me. Their interview coaching sessions helped me land my dream role at TCS within just 3 weeks of registration.",
+      rating: 5
+    },
+    {
+      id: "testimonial-2",
+      name: "Anjali Mishra",
+      role: "Relationship Manager at HDFC Bank",
+      avatarId: "avatar-2",
+      quote: "The personalized career counseling I received here was exceptional. They truly understand the Bhubaneswar banking sector better than anyone else.",
+      rating: 5
+    },
+    {
+      id: "testimonial-3",
+      name: "Rakesh Jena",
+      role: "Operations Manager",
+      avatarId: "avatar-3",
+      quote: "I highly recommend their Resume Mastering course. It made my profile stand out, and I started getting calls from top corporates almost immediately.",
+      rating: 5
+    }
+  ];
+
+  const blogs = [
+    {
+      id: "blog-1",
+      title: "Top 5 IT Skills in Demand in Bhubaneswar (2025)",
+      date: "Oct 12, 2024",
+      desc: "Discover the technology stacks that are driving recruitment in Odisha's booming IT parks.",
+      imgId: "blog-1"
+    },
+    {
+      id: "blog-2",
+      title: "How to Crack Your First Banking Interview",
+      date: "Oct 08, 2024",
+      desc: "Essential tips and common questions for landing a role in the BFSI sector in Eastern India.",
+      imgId: "blog-2"
+    },
+    {
+      id: "blog-3",
+      title: "Resume Writing: Beyond the Basics",
+      date: "Sep 28, 2024",
+      desc: "Learn how to optimize your resume for ATS while maintaining a professional appeal for recruiters.",
+      imgId: "blog-3"
     }
   ];
 
@@ -367,6 +421,52 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Testimonials Section */}
+      <section className="bg-primary/5 py-24">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <Badge variant="outline" className="text-primary border-primary">Candidate Stories</Badge>
+            <h2 className="text-4xl font-bold font-headline text-foreground">What Our Candidates Say</h2>
+            <p className="text-lg text-muted-foreground">Real stories from professionals who found their dream careers through Pathfinder Jobs Bhubaneswar.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((t) => {
+              const avatar = PlaceHolderImages?.find(img => img.id === t.avatarId);
+              return (
+                <Card key={t.id} className="border-none shadow-xl bg-white relative pt-8">
+                  <div className="absolute -top-6 left-8">
+                    <div className="bg-secondary p-3 rounded-2xl shadow-lg">
+                      <Quote className="h-6 w-6 text-secondary-foreground" />
+                    </div>
+                  </div>
+                  <CardContent className="space-y-6 pt-4">
+                    <div className="flex gap-1">
+                      {[...Array(t.rating)].map((_, i) => (
+                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                      ))}
+                    </div>
+                    <p className="text-lg italic text-muted-foreground leading-relaxed">
+                      "{t.quote}"
+                    </p>
+                    <div className="flex items-center gap-4 border-t pt-6">
+                      <Avatar className="h-12 w-12 border-2 border-primary/10">
+                        <AvatarImage src={avatar?.imageUrl} alt={t.name} />
+                        <AvatarFallback>{t.name[0]}</AvatarFallback>
+                      </Avatar>
+                      <div>
+                        <h4 className="font-bold text-foreground">{t.name}</h4>
+                        <p className="text-xs font-medium text-primary uppercase tracking-wider">{t.role}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Why Choose Us */}
       <section className="container mx-auto px-4 py-12">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
@@ -403,6 +503,58 @@ export default function Home() {
               </CardContent>
             </Card>
           ))}
+        </div>
+      </section>
+
+      {/* Latest Blogs Section */}
+      <section className="container mx-auto px-4 py-24">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+          <div className="space-y-4 max-w-2xl">
+            <Badge variant="outline" className="text-primary border-primary">Resources & Insights</Badge>
+            <h2 className="text-4xl font-bold font-headline">Latest From Our Blog</h2>
+            <p className="text-lg text-muted-foreground">Expert advice, market trends, and career tips to keep you ahead in the competition.</p>
+          </div>
+          <Button variant="outline" className="border-2 font-bold px-8 h-12" asChild>
+            <Link href="/contact">Explore All Articles</Link>
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {blogs.map((post) => {
+            const blogImg = PlaceHolderImages?.find(img => img.id === post.imgId);
+            return (
+              <Card key={post.id} className="group overflow-hidden border-none shadow-lg hover:shadow-2xl transition-all flex flex-col">
+                <div className="relative h-56 w-full overflow-hidden">
+                  <Image 
+                    src={blogImg?.imageUrl || "https://picsum.photos/seed/blog/600/400"} 
+                    alt={post.title} 
+                    fill 
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    data-ai-hint={blogImg?.imageHint}
+                  />
+                  <div className="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                    {post.date}
+                  </div>
+                </div>
+                <CardHeader className="space-y-4">
+                  <CardTitle className="text-xl font-bold font-headline group-hover:text-primary transition-colors line-clamp-2 leading-tight">
+                    {post.title}
+                  </CardTitle>
+                  <CardDescription className="line-clamp-3 text-muted-foreground leading-relaxed">
+                    {post.desc}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="mt-auto">
+                  <Button variant="link" className="p-0 h-auto text-primary font-bold group/btn flex items-center gap-2" asChild>
+                    <Link href="/contact">
+                      Read Full Article 
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       </section>
 
