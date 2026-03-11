@@ -21,7 +21,8 @@ import {
   GraduationCap,
   Clock,
   BookOpen,
-  Mail
+  Mail,
+  ShieldCheck
 } from "lucide-react";
 import { PlaceHolderImages } from "@/app/lib/placeholder-images";
 
@@ -184,7 +185,7 @@ export default function Home() {
 
       {/* Our Courses Section */}
       <section className="container mx-auto px-4 py-12">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
           <div className="space-y-4 max-w-2xl">
             <Badge variant="outline" className="text-primary border-primary">Upskill for Success</Badge>
             <h2 className="text-4xl font-bold font-headline">Bridge Your Skill Gap</h2>
@@ -194,6 +195,22 @@ export default function Home() {
             <Link href="/services" className="flex items-center gap-2">
               View All Courses <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
+          </Button>
+        </div>
+
+        {/* Job Guarantee Banner */}
+        <div className="mb-12 bg-secondary/10 border-l-4 border-secondary p-6 rounded-r-2xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+          <div className="flex items-center gap-4">
+            <div className="h-12 w-12 bg-secondary/20 rounded-full flex items-center justify-center text-secondary">
+              <ShieldCheck className="h-8 w-8" />
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold font-headline">100% Job Guarantee</h3>
+              <p className="text-muted-foreground font-medium">Get Placed Within 1-2 Months of Course Completion!</p>
+            </div>
+          </div>
+          <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold h-12 px-8 rounded-xl shadow-md" asChild>
+            <Link href="/contact">Apply Now</Link>
           </Button>
         </div>
 
@@ -226,7 +243,9 @@ export default function Home() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="mt-auto">
-                  <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-white transition-colors">Enroll Now</Button>
+                  <Button variant="default" className="w-full bg-primary hover:bg-primary/90 text-white font-bold h-11 transition-all" asChild>
+                    <Link href="/contact">Join Now</Link>
+                  </Button>
                 </CardContent>
               </Card>
             );
